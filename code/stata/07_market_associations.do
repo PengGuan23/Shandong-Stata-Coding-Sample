@@ -1,5 +1,4 @@
-* Exploratory associations only. One observation per market hour.
-* Hour/date fixed effects, date-clustered CR1 standard errors, t(G-1) inference.
+
 tempname rp
 tempfile regressions
 postfile `rp' str24 outcome str24 sample_hours double(coef se t p ci_low ci_high n n_clusters df rank) using `regressions',replace
