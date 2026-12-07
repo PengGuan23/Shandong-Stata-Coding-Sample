@@ -1,5 +1,5 @@
-* Anonymous June 2026 contract replication. Stata 17 or later. No add-ons.
-version 17.0
+
+
 clear all
 set more off
 set varabbrev off
@@ -11,8 +11,8 @@ if `"`project_root'"' != "" {
 confirm file "data/input/usage_hourly.dta"
 capture mkdir outputs
 capture mkdir outputs/stata
-* Remove the previous completion receipt before any new calculation starts.
-* A failed/partial rerun must not look like a completed independent replication.
+
+
 capture erase "outputs/stata/run_status.csv"
 capture log close _all
 log using "outputs/stata/run.log", text replace
