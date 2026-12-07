@@ -1,4 +1,4 @@
-* Hand-specified synthetic unit tests only. They never enter research tables.
+
 clear
 set obs 2
 generate double q=1
