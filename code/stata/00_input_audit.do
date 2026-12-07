@@ -1,4 +1,4 @@
-* Fail before aggregation if a required value is absent.
+
 use "data/input/usage_hourly.dta",clear
 isid client_id trade_date hour
 assert inrange(hour,1,24) & !missing(hour)
@@ -14,7 +14,8 @@ assert !missing(retail_reference_yuan_mwh,midterm_reference_yuan_mwh)
 assert inrange(hour,1,24)
 use "data/input/cohort.dta",clear
 isid client_id
-* N and O are documented unknown/other schedules in the union inventory.
+
+
 assert inlist(contract_obs,"A","B","C","D","N","O","")
 assert !missing(curve_mwh,bill_mwh,bill_energy,bill_cap_adj,bill_penalty) if main_single_point==1
 assert n_points==1 & q_match==1 & has_complete==1 if main_single_point==1
