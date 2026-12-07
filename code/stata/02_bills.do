@@ -10,7 +10,8 @@ foreach k in A B C D {
     generate double raw_`k'=q_mwh*p_`k'
 }
 collapse (sum) q_mwh raw_A raw_B raw_C raw_D cap_cost=cap_amount ref_cost=ref_amount,by(client_id)
-* B and the cap benchmark use the identical declared price schedule.
+
+
 replace raw_B=cap_cost
 merge 1:1 client_id using "outputs/stata/cohort.dta",keep(3) assert(2 3) nogen
 foreach k in A B C D {
