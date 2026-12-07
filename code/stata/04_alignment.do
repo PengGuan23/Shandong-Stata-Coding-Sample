@@ -37,7 +37,8 @@ merge 1:1 client_id using "outputs/stata/cohort.dta",keep(3) assert(2 3) nogen k
 keep client_id contract_obs core_candidate extended_candidate main_single_point single_point curve_mwh `exposure_vars'
 sort client_id
 export delimited using "outputs/stata/client_system_exposure.csv",replace
-* Finite monthly-bill derivatives from actual same-day donor mixtures.
+
+
 use "outputs/stata/panel.dta",clear
 keep if sample_main==1
 bysort client_id trade_date: egen double peakq=total(cond(fixed_peak==1,q_mwh,0))
@@ -76,7 +77,8 @@ rename retail_reference_yuan_mwh retail_reference
 sort trade_date hour contract
 export delimited using "outputs/stata/hourly_incentives.csv",replace
 save `incentives',replace
-* Each time-level observation enters once; clients are not independent price shocks.
+
+
 tempname alignment_post
 tempfile alignment
 postfile `alignment_post' str1 contract str24 sample_hours double(n_hours mean_unit_saving corr_saving_negative_netload corr_saving_renewable) using `alignment',replace
