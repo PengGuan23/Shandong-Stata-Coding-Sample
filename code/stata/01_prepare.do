@@ -1,4 +1,4 @@
-* Use official built-in commands and explicit double precision.
+
 import delimited using "config/numerical_settings.csv", clear varnames(1) case(preserve) asdouble
 quietly summarize value if setting=="marginal_move_max_mwh",meanonly
 scalar move_limit=r(mean)
@@ -95,7 +95,7 @@ merge m:1 client_id using "outputs/stata/cohort.dta",keep(3) assert(2 3) nogen
 merge m:1 trade_date hour using "outputs/stata/market_hourly.dta",assert(3) nogen
 sort client_id trade_date hour
 save "outputs/stata/panel.dta",replace
-* Counts refer to included candidate curves, as in the Python array boundary.
+
 preserve
 tempname sample_post
 tempfile sample_counts
