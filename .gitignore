@@ -1,0 +1,6 @@
+/data/input/
+/config/
+/outputs/
+*.log
+*.smcl
+.DS_Store
