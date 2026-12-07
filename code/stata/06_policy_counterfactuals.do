@@ -1,4 +1,4 @@
-* Fixed-price rule counterfactuals. No behavioural treatment effect is claimed.
+
 use "outputs/stata/baseline_bills.dta",clear
 keep client_id contract q_mwh raw_cost cap_cost final_cost cap_binding sample_*
 rename (raw_cost final_cost) (uncapped_bill capped_bill)
@@ -49,8 +49,7 @@ foreach sm in main core_all expanded expanded_single main_ge1 main_ge10 expanded
     local first=0
 }
 export delimited using "outputs/stata/cap_shift_summary.csv",replace
-* Assumed receiver headroom is kappa times that hour's observed MWh.
-* It is a sensitivity parameter, not a measured production or equipment limit.
+
 tempfile allcapacity
 local first=1
 foreach kap in 0.10 0.25 0.50 {
